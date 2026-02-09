@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zohaan, Be My Valentine?</title>
+
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffb6c1, #ffd6e8);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      padding: 20px;
+      max-width: 90%;
+      z-index: 1;
+    }
+
+    h1 {
+      color: #fff;
+      font-size: clamp(2rem, 6vw, 3rem);
+      margin-bottom: 15px;
+      animation: heartbeat 1.5s infinite;
+    }
+
+    p {
+      color: #fff;
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+    }
+
+    img {
+      width: 180px;
+      max-width: 60%;
+      border-radius: 20px;
+      margin-bottom: 25px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      25% { transform: scale(1.05); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .buttons {
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 14px 28px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: white;
+      color: #ff4d6d;
+      position: fixed; /* ⭐ KEY FIX */
+      left: 50%;
+      top: 70%;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🎶 Background Music -->
+  <audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container">
+    <h1>Zohaan, will you be my Valentine? 💖</h1>
+    <p>I promise cuddles, love, and a perfect night 🥺💘</p>
+
+    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="Cute love gif">
+
+    <div class="buttons">
+      <button id="yesBtn" onclick="yesClicked()">Yes 💘</button>
+    </div>
+  </div>
+
+  <!-- 😈 Runaway button lives outside container -->
+  <button id="noBtn">No 💔</button>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+
+    function moveButton() {
+      const padding = 20;
+      const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+      const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseover", moveButton);
+    noBtn.addEventListener("touchstart", moveButton);
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <div style="
+          display:flex;
+          flex-direction:column;
+          justify-content:center;
+          align-items:center;
+          height:100vh;
+          background:linear-gradient(135deg, #ffb6c1, #ffd6e8);
+          color:white;
+          text-align:center;
+          padding:20px;
+          animation: heartbeat 1.5s infinite;
+        ">
+          <h1 style="font-size:clamp(2rem,6vw,3rem); margin-bottom:20px;">
+            Yay Zozo!!! 💕🥰
+          </h1>
+          <p style="font-size:1.2rem; max-width:600px;">
+            You’re the best 🤍  
+            We will have the most perfect date Saturday night ✨  
+            <br><br>
+            Till then take care my sick bby 🥺🤍  
+            <br><br>
+            I love youu 💖
+          </p>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
